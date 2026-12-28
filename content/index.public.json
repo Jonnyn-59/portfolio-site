@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-27",
+  "account": "Jonnyn-59",
+  "source": "https://github.com/Jonnyn-59?tab=repositories&type=source",
+  "summary": {
+    "total_public": 6,
+    "included": 2,
+    "top": 1,
+    "skipped": 4
+  },
+  "cases": [
+    {
+      "id": "calendar-shift",
+      "title": "Work Shift Calendar — календарь рабочих смен",
+      "file": "cases/public/calendar-shift.md",
+      "url": "https://github.com/Jonnyn-59/calendar-shift",
+      "language": "JavaScript",
+      "visibility": "public",
+      "tier": "top",
+      "readme": true,
+      "tests": false,
+      "updated_at": "2026-06-27T22:19:46Z",
+      "stack": [
+        "React 18",
+        "Tailwind CSS",
+        "date-fns",
+        "Font Awesome",
+        "Google Fonts (Poppins)",
+        "Create React App"
+      ],
+      "summary": "Адаптивное React-приложение для управления рабочими сменами с тёмной темой, календарём и формами добавления, редактирования и удаления смен; содержит содержательный README и исходный код, но не содержит автотестов."
+    },
+    {
+      "id": "PriceHub",
+      "title": "PriceHub — монорепозиторий маркетплейс-платформы",
+      "file": "cases/public/PriceHub.md",
+      "url": "https://github.com/Jonnyn-59/PriceHub",
+      "language": "TypeScript",
+      "visibility": "public",
+      "tier": "code-only",
+      "readme": false,
+      "tests": false,
+      "updated_at": "2026-05-05T10:31:38Z",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Radix UI",
+        "TanStack Query",
+        "Express",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "OpenAPI",
+        "Orval",
+        "pnpm"
+      ],
+      "summary": "Крупный full-stack TypeScript-монорепозиторий маркетплейса с фронтендом, API, OpenAPI-контрактами и деплоем; включён как code-only кейс, потому что корневой README и тесты отсутствуют."
+    }
+  ],
+  "skipped": [
+    {
+      "name": "discord",
+      "url": "https://github.com/Jonnyn-59/discord",
+      "reason": "Нет README и кода: в репозитории только один JPG-файл."
+    },
+    {
+      "name": "RFD-UI",
+      "url": "https://github.com/Jonnyn-59/RFD-UI",
+      "reason": "Пустой репозиторий: нет файлов, кода и README."
+    },
+    {
+      "name": "Roblox-Freedom-Distribution-UI-systems",
+      "url": "https://github.com/Jonnyn-59/Roblox-Freedom-Distribution-UI-systems",
+      "reason": "Пустой репозиторий: нет файлов, кода и README."
+    },
+    {
+      "name": "Jonnyn-59",
+      "url": "https://github.com/Jonnyn-59/Jonnyn-59",
+      "reason": "Профильный репозиторий с README-изображением и SVG; самостоятельного кода и проекта нет."
+    }
+  ]
+}
