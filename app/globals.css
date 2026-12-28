@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #0d1117;
+  --color-panel: #101824;
+  --color-panel-2: #131d2c;
+  --color-line: #222d3d;
+  --color-line-soft: #1a2331;
+  --color-ink: #e6edf3;
+  --color-soft: #b3becd;
+  --color-muted: #8b949e;
+  --color-accent: #58a6ff;
+  --color-accent-soft: #8cc8ff;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-mono: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: #0d1117;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(88, 166, 255, 0.3);
+  color: #f5f9ff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgba(88, 166, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 166, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+}
+
+.glow-accent {
+  background: radial-gradient(circle at center, rgba(47, 129, 247, 0.24) 0%, rgba(31, 111, 235, 0.08) 42%, transparent 70%);
+  filter: blur(8px);
+}
+
+.case-prose {
+  margin-top: 2.5rem;
+}
+
+.case-prose h1 {
+  margin: 0 0 1.25rem;
+  color: #f0f6fc;
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-prose h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2.65rem 0 0.95rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.case-prose h2::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  flex: none;
+  background: var(--color-accent);
+}
+
+.case-prose h3 {
+  margin: 2rem 0 0.75rem;
+  color: #f0f6fc;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.case-prose p {
+  margin: 0.95rem 0;
+  color: var(--color-soft);
+  font-size: 1.03rem;
+  line-height: 1.82;
+}
+
+.case-prose ul,
+.case-prose ol {
+  display: grid;
+  gap: 0.62rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-prose li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--color-soft);
+  font-size: 1.01rem;
+  line-height: 1.75;
+}
+
+.case-prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.13);
+}
+
+.case-prose strong {
+  color: var(--color-ink);
+  font-weight: 650;
+}
+
+.case-prose code {
+  padding: 0.12em 0.4em;
+  border: 1px solid rgba(110, 118, 129, 0.3);
+  border-radius: 6px;
+  background: rgba(110, 118, 129, 0.17);
+  color: #a5d6ff;
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+}
+
+.case-prose a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.case-prose a:hover {
+  color: var(--color-accent-soft);
+}
+
+.case-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-soft);
+  background: rgba(88, 166, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
