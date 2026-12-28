@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MotionProvider } from "@/components/MotionProvider";
+import { PageTransition } from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: {
@@ -17,9 +19,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" className="h-full">
       <body className="flex min-h-full flex-col bg-bg text-ink">
-        <SiteHeader />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <div className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </div>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );
