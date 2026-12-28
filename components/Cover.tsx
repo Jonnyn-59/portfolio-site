@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 type CoverProps = {
@@ -33,19 +36,33 @@ export function Cover({
   sizes = "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw",
   className = "",
 }: CoverProps) {
+  const imageRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imageRef.current?.complete) {
+      setLoaded(true);
+    }
+  }, [src]);
+
   return (
     <div
       className={`relative aspect-video overflow-hidden bg-[#0a1019] ${className}`}
     >
       {src ? (
         <Image
+          ref={imageRef}
           src={src}
           alt={`Обложка кейса «${title}»`}
           width={1280}
           height={720}
           priority={priority}
           sizes={sizes}
-          className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.025]"
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
+          className={`cover-image h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:[transform:scale(1.025)] ${
+            loaded ? "opacity-100" : "opacity-0"
+          }`}
         />
       ) : (
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_70%_20%,rgba(88,166,255,0.3),transparent_52%),linear-gradient(135deg,#0d1117_0%,#12243c_55%,#0d1117_100%)]">
