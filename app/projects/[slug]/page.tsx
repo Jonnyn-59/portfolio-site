@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseBody } from "@/components/CaseBody";
 import { Cover } from "@/components/Cover";
+import { ReadingProgress } from "@/components/ReadingProgress";
+import { Reveal } from "@/components/Reveal";
 import {
   formatCaseDate,
   getCaseHtml,
@@ -52,7 +55,9 @@ export default async function CasePage({ params }: CasePageProps) {
   const tierLabel = TIER_LABELS[project.tier] ?? project.tier;
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+    <>
+      <ReadingProgress />
+      <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/projects"
@@ -70,27 +75,32 @@ export default async function CasePage({ params }: CasePageProps) {
         </a>
       </div>
 
-      <div className="mt-7 overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/35">
+      <Reveal
+        className="mt-7 overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/35"
+        delay={0.04}
+        y={16}
+      >
         <Cover
           src={project.cover}
           title={project.title}
           priority
           sizes="(min-width: 1024px) 896px, 100vw"
         />
-      </div>
+      </Reveal>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+      <Reveal
+        className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted"
+        delay={0.09}
+        y={10}
+      >
         <span className="text-accent-soft">{tierLabel}</span>
         <span aria-hidden="true">·</span>
         <span>{project.language}</span>
         <span aria-hidden="true">·</span>
         <span>обновлено {formatCaseDate(project.updated_at)}</span>
-      </div>
+      </Reveal>
 
-      <article
-        className="case-prose"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      <CaseBody html={html} />
 
       <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
         <a
@@ -108,6 +118,7 @@ export default async function CasePage({ params }: CasePageProps) {
           <span aria-hidden="true">←</span> Вернуться к проектам
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
