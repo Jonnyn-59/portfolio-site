@@ -43,6 +43,26 @@ export default function ProjectsPage() {
           />
         ))}
       </div>
+
+      <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-line bg-panel/55 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-soft">
+            Commercial / NDA
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-soft">
+            Коммерческие кейсы под NDA вынесены в отдельный раздел: только
+            задача, архитектура и результат, без исходного кода, имён клиентов и
+            ссылок на репозитории.
+          </p>
+        </div>
+        <Link
+          href="/commercial"
+          className="inline-flex w-fit flex-none items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition hover:border-accent/70 hover:bg-accent/15"
+        >
+          Commercial / NDA Work
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
     </main>
   );
 }
