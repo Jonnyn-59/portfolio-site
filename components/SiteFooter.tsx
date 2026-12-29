@@ -11,6 +11,9 @@ export function SiteFooter() {
           <Link href="/projects" className="transition hover:text-ink">
             Проекты
           </Link>
+          <Link href="/commercial" className="transition hover:text-ink">
+            Commercial / NDA
+          </Link>
           <Link href="/contacts" className="transition hover:text-ink">
             Контакты
           </Link>

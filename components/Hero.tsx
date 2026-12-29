@@ -8,7 +8,13 @@ function delay(ms: number): CSSProperties {
   return { "--reveal-delay": `${ms}ms` } as CSSProperties;
 }
 
-export function Hero({ projectCount }: { projectCount: number }) {
+export function Hero({
+  projectCount,
+  privateCount,
+}: {
+  projectCount: number;
+  privateCount: number;
+}) {
   return (
     <section className="relative overflow-hidden border-b border-line-soft">
       <HeroBackdrop />
@@ -34,7 +40,8 @@ export function Hero({ projectCount }: { projectCount: number }) {
         >
           Игровые и настольные интерфейсы на Vue 3, TypeScript и CEF: HUD,
           инвентари и системы управления. Публичные проекты — на React и
-          TypeScript.
+          TypeScript, коммерческие кейсы — в обезличенном разделе Commercial /
+          NDA.
         </p>
 
         <div className="mt-7 flex flex-wrap gap-2">
@@ -58,6 +65,13 @@ export function Hero({ projectCount }: { projectCount: number }) {
             className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#061225] transition hover:bg-[#79b8ff]"
           >
             Смотреть проекты
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link
+            href="/commercial"
+            className="inline-flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-5 py-3 text-sm font-semibold text-accent transition hover:border-accent/70 hover:bg-accent/15"
+          >
+            Commercial / NDA
             <span aria-hidden="true">→</span>
           </Link>
           <a
@@ -89,10 +103,11 @@ export function Hero({ projectCount }: { projectCount: number }) {
             кейса
           </span>
           <span>
-            <span className="text-accent-soft">02</span> CEF · SPA · HUD
+            <span className="text-accent-soft">02</span> {privateCount}{" "}
+            Commercial / NDA
           </span>
           <span>
-            <span className="text-accent-soft">03</span> открытый код на GitHub
+            <span className="text-accent-soft">03</span> CEF · SPA · HUD
           </span>
         </div>
       </div>

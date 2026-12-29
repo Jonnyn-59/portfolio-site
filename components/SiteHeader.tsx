@@ -1,8 +1,13 @@
 import Link from "next/link";
 
 const NAV = [
-  { href: "/projects", label: "Проекты" },
-  { href: "/contacts", label: "Контакты" },
+  { href: "/projects", label: "Проекты", shortLabel: "Проекты" },
+  {
+    href: "/commercial",
+    label: "Commercial / NDA",
+    shortLabel: "NDA",
+  },
+  { href: "/contacts", label: "Контакты", shortLabel: "Контакты" },
 ];
 
 export function SiteHeader() {
@@ -26,21 +31,26 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2" aria-label="Основная навигация">
+        <nav
+          className="flex items-center gap-0.5 sm:gap-2"
+          aria-label="Основная навигация"
+        >
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm text-soft transition hover:bg-white/5 hover:text-ink"
+              aria-label={item.label}
+              className="rounded-lg px-2 py-2 text-xs text-soft transition hover:bg-white/5 hover:text-ink sm:px-3 sm:text-sm"
             >
-              {item.label}
+              <span className="lg:hidden">{item.shortLabel}</span>
+              <span className="hidden lg:inline">{item.label}</span>
             </Link>
           ))}
           <a
             href="https://github.com/Jonnyn-59"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 font-mono text-xs text-ink transition hover:border-accent/60 hover:text-accent"
+            className="ml-0.5 hidden items-center gap-2 rounded-lg border border-line px-2.5 py-2 font-mono text-xs text-ink transition hover:border-accent/60 hover:text-accent sm:ml-1 sm:inline-flex sm:px-3"
             aria-label="GitHub Jonnyn-59"
           >
             <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5 fill-current">
