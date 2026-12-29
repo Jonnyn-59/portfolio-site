@@ -30,6 +30,32 @@ export type Project = CaseMeta & {
   cover: string | null;
 };
 
+export type CommercialCase = {
+  id: string;
+  slug: string;
+  title: string;
+  cover_title: string;
+  file: string;
+  type: string;
+  visibility: "private";
+  confidential: true;
+  category: string;
+  readme: boolean;
+  tests: boolean;
+  updated_at: string;
+  stack: string[];
+  summary: string;
+  teaser: string;
+  cover: string | null;
+};
+
+type PrivateIndex = {
+  generated_at: string;
+  confidential: true;
+  notice: string;
+  cases: Omit<CommercialCase, "cover">[];
+};
+
 const TEASERS: Record<string, string> = {
   "calendar-shift":
     "Календарь рабочих смен: цветные записи, временные диапазоны и тёмная тема.",
@@ -38,6 +64,7 @@ const TEASERS: Record<string, string> = {
 };
 
 let cachedProjects: Project[] | null = null;
+let cachedCommercialCases: CommercialCase[] | null = null;
 
 function loadProjects(): Project[] {
   if (cachedProjects) return cachedProjects;
@@ -72,24 +99,71 @@ export function getProject(slug: string): Project | undefined {
   return loadProjects().find((project) => project.slug === slug);
 }
 
-export function getCaseHtml(project: Project): string {
+function loadCommercialCases(): CommercialCase[] {
+  if (cachedCommercialCases) return cachedCommercialCases;
+
   const root = process.cwd();
-  const fileName = path.basename(project.file);
+  const indexPath = path.join(root, "content", "index.private.json");
+  const index = JSON.parse(fs.readFileSync(indexPath, "utf8")) as PrivateIndex;
+
+  cachedCommercialCases = index.cases.map((item) => {
+    const coverFile = path.join(
+      root,
+      "public",
+      "covers",
+      "private",
+      `${item.slug}.png`,
+    );
+
+    return {
+      ...item,
+      cover: fs.existsSync(coverFile)
+        ? `/covers/private/${item.slug}.png`
+        : null,
+    };
+  });
+
+  return cachedCommercialCases;
+}
+
+export function getCommercialCases(): CommercialCase[] {
+  return loadCommercialCases();
+}
+
+export function getCommercialCase(slug: string): CommercialCase | undefined {
+  return loadCommercialCases().find((item) => item.slug === slug);
+}
+
+function readCaseHtml(contentDir: string, fileName: string): string {
   const raw = fs.readFileSync(
-    path.join(root, "content", "cases", fileName),
+    path.join(process.cwd(), "content", contentDir, path.basename(fileName)),
     "utf8",
   );
 
-  // Frontmatter is already represented by index.public.json.
-  const withoutFrontmatter = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
-  // The cover Markdown line points at the local portfolio layout; the site
-  // renders the same cover as the hero image above the article instead.
-  const withoutCover = withoutFrontmatter.replace(/^\s*!\[[^\]]*\]\([^)]+\)\r?\n+/, "");
+  // Frontmatter is already represented by the JSON index.
+  const withoutFrontmatter = raw.replace(
+    /^---\r?\n[\s\S]*?\r?\n---\r?\n/,
+    "",
+  );
+  // Some portfolio case files start with a cover image; the site renders the
+  // same cover as the hero image above the article instead.
+  const withoutCover = withoutFrontmatter.replace(
+    /^\s*!\[[^\]]*\]\([^)]+\)\r?\n+/,
+    "",
+  );
 
   return marked.parse(withoutCover.trimStart(), {
     gfm: true,
     async: false,
   }) as string;
+}
+
+export function getCaseHtml(project: Project): string {
+  return readCaseHtml("cases", project.file);
+}
+
+export function getCommercialCaseHtml(item: CommercialCase): string {
+  return readCaseHtml("commercial", item.file);
 }
 
 export function formatCaseDate(value: string): string {
