@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s — JonnyDev",
   },
   description:
-    "Портфолио Артёма (JonnyDev): интерфейсы на Vue 3, TypeScript и CEF, публичные кейсы на React и TypeScript.",
+    "Портфолио Артёма (JonnyDev): интерфейсы на Vue 3, TypeScript и CEF, публичные кейсы на React и TypeScript и обезличенные коммерческие кейсы Commercial / NDA.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -1,14 +1,20 @@
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
+import { PrivateCaseCard } from "@/components/PrivateCaseCard";
 import { ProjectCard } from "@/components/ProjectCard";
-import { getProjects } from "@/lib/portfolio";
+import { getCommercialCases, getProjects } from "@/lib/portfolio";
 
 export default function HomePage() {
   const projects = getProjects();
+  const commercialCases = getCommercialCases();
+  const featuredCommercial = commercialCases.slice(0, 3);
 
   return (
     <main>
-      <Hero projectCount={projects.length} />
+      <Hero
+        projectCount={projects.length}
+        privateCount={commercialCases.length}
+      />
 
       <section
         id="projects"
@@ -57,6 +63,59 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section
+        id="commercial"
+        className="border-y border-line-soft bg-panel/20"
+      >
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow">02 — Commercial / NDA</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                Commercial / NDA Work
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-soft sm:text-base">
+                Обезличенные коммерческие кейсы: задача, архитектура и результат
+                без исходного кода, имён клиентов и ссылок на репозитории.
+              </p>
+            </div>
+            <Link
+              href="/commercial"
+              className="inline-flex w-fit flex-none items-center gap-2 text-sm font-semibold text-soft transition hover:text-accent"
+            >
+              Все NDA-кейсы · {String(commercialCases.length).padStart(2, "0")}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featuredCommercial.map((project, index) => (
+              <PrivateCaseCard
+                key={project.slug}
+                project={project}
+                index={index}
+                total={commercialCases.length}
+              />
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-line bg-panel/35 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="text-sm leading-relaxed text-soft">
+              Показаны 3 из {commercialCases.length} коммерческих кейсов. Полный
+              список — в отдельном разделе, публичные проекты остаются в
+              «Проектах».
+            </p>
+            <Link
+              href="/commercial"
+              className="inline-flex w-fit flex-none items-center gap-2 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition hover:border-accent/70 hover:bg-accent/15"
+            >
+              Открыть Commercial / NDA
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-24">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-panel px-6 py-10 sm:px-10 sm:py-12">
           <div
@@ -65,7 +124,7 @@ export default function HomePage() {
           />
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="eyebrow">02 — Контакты</p>
+              <p className="eyebrow">03 — Контакты</p>
               <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-[2.15rem]">
                 Посмотреть код или написать напрямую
               </h2>
